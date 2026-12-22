@@ -6,12 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "probe:awards": "tsx scripts/probe-awards.ts",
+    "probe:awards:extend": "tsx scripts/probe-awards.ts --extend"
   },
   "dependencies": {
     "@tanstack/query-sync-storage-persister": "^5.90.24",
     "@tanstack/react-query": "^5.90.21",
     "@tanstack/react-query-persist-client": "^5.90.24",
+    "better-sqlite3": "^13.2.0",
     "geoip-lite": "^2.0.0",
     "lucide-react": "^0.511.0",
     "next": "^16.1.6",
@@ -20,10 +23,12 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
     "@types/geoip-lite": "^1.4.4",
     "@types/node": "^22.13.10",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
+    "tsx": "^4.23.15",
     "typescript": "^5.8.2"
   }
 }

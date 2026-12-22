@@ -1,4 +1,7 @@
 node_modules
+
+# Market intelligence downloads and the local SQLite database
+data/
 .next
 out
 dist

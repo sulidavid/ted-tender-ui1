@@ -66,6 +66,18 @@ FT ~ (sap erp) AND publication-date = (20260101 <> 20260301) AND buyer-country =
 - TED help: expert search syntax, aliases, operators, and scopes
 - TED eForms schema docs: procurement documents URL (`BT-15`)
 
+## Market intelligence (`/intel`)
+
+Separate from the explorer. It searches TED **award** notices (`can-standard`, `can-social`, `can-desg`, `can-tran`) and stores them in `data/intel.db` (gitignored).
+
+```bash
+npm run probe:awards          # field check; writes data/probe/raw-<date>.json
+npm run probe:awards:extend   # duration, tender range, estimates, criteria, framework
+npm run dev                   # then open http://localhost:3000/intel
+```
+
+Set keywords, a CPV prefix, countries, and a date range, then Run. Figures are SQL over lot rows. A lot is left out of winner and value totals when its winner or value arrays are not the same length as its lot ids. Missing fields show "not published". The page also lists buyer/winner pairs, renewals, price benchmarks, bid spread, price versus the matched contract-notice estimate, and award-criterion weights. Lot title, description, and every main and additional CPV code are stored. A fixed keyword rule assigns a purchase category; "Classify unclear lots" sends only the unclear lots to Gemini. A wrong-category choice stays in this browser. A contract notice is linked only when one notice matches the procedure id and lot id. The Q&A box calls Gemini with the stats and at most 50 rows. Set `GEMINI_API_KEY` on the server. The key is sent in the `x-goog-api-key` header.
+
 ## Production hardening you may want next
 
 - debounce keyword input
